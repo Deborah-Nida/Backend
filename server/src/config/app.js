@@ -1,3 +1,4 @@
+import propertyRouter from "../routes/propertyRoutes.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -24,11 +25,13 @@ app.use(httpLogger);
 // Routes
 app.get("/", (req, res) => {
   res.send("server is running");
+  
 });
 
 app.use("/api/auth", authRouter);
-app.use("/", emailRouter);
+app.use("/", emailRouter);s
 app.use("/api", router);
+app.use("/api", propertyRouter);
 
 // Errors
 app.use(notFound);
